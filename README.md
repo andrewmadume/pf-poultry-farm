@@ -2,7 +2,9 @@
 
 A responsive poultry, egg, hatching and day-old chick website for PF Poultry Farm in Nyanga, Zimbabwe.
 
-Website: https://pf-poultry-farm-nyanga.the-tasseoma-1204.chatgpt.site
+Website: https://andrewmadume.github.io/pf-poultry-farm/
+
+Secure administration and enquiry API: https://pf-poultry-farm-nyanga.the-tasseoma-1204.chatgpt.site
 
 ## Features
 
@@ -17,9 +19,13 @@ Website: https://pf-poultry-farm-nyanga.the-tasseoma-1204.chatgpt.site
 
 ## Hosting
 
-The full application uses Vinext, React, Cloudflare Workers, D1 and R2 through Sites. GitHub stores the source. GitHub Pages alone does not run the database, protected admin routes or server-side email delivery. The production URL above hosts the complete application.
+The full application uses Vinext, React, Cloudflare Workers, D1 and R2 through Sites. GitHub stores the source. GitHub Pages alone does not run the database, protected admin routes or server-side email delivery. GitHub Pages hosts the customer-facing website from the docs folder. The existing Sites deployment provides the enquiry API, database and secure administration. Only the andrewmadume.github.io origin is allowed to use the cross-origin public enquiry API, without authenticated cookies.
 
 Source changes in this repository do not automatically deploy to Sites. Build, synchronize the exact source to the Site source repository, and save/deploy a version through Sites. Preserve `.openai/hosting.json` and the `sites()` integration in Vite.
+
+## GitHub Pages publication
+
+Run `npm run build:pages` to generate the `docs` folder, then commit the source and generated files to `main`. In repository Settings > Pages, select Deploy from a branch, `main`, and `/docs`. GitHub publishes the compiled static files automatically when `docs` changes. The build generates a real HTML file for each route, project-relative assets, a sitemap, robots.txt and `.nojekyll`. The secure admin link opens the backend on its own origin.
 
 ## Local setup
 

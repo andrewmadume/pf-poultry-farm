@@ -3,7 +3,10 @@ import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
-  fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+  async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    const pagesRequest = new URL(request.url).pathname === '/api/farm' && request.headers.get('origin') === 'https://andrewmadume.github.io';
+    const corsHeaders = {'Access-Control-Allow-Origin':'https://andrewmadume.github.io','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600','Vary':'Origin'};
+    if (pagesRequest && request.method === 'OPTIONS') return new Response(null,{status:204,headers:corsHeaders});
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.
@@ -23,7 +26,11 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const response = await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    if (!pagesRequest) return response;
+    const headers = new Headers(response.headers);
+    for (const [key,value] of Object.entries(corsHeaders)) headers.set(key,value);
+    return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
   },
 };
 

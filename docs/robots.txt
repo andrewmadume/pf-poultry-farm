@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /pf-poultry-farm/admin/
+Sitemap: https://andrewmadume.github.io/pf-poultry-farm/sitemap.xml
