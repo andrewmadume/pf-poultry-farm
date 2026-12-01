@@ -1,0 +1,4 @@
+import type {Metadata} from 'next';
+import './globals.css';
+export const metadata:Metadata={metadataBase:new URL('https://pf-poultry-farm-nyanga.the-tasseoma-1204.chatgpt.site'),title:'PF Poultry Farm | Fresh Eggs & Poultry in Nyanga, Zimbabwe',description:'Explore eggs, chicken, turkey, duck and guinea fowl from PF Poultry Farm in Nyanga, Zimbabwe. Request wholesale and retail quotations.',openGraph:{title:'PF Poultry Farm',description:'Quality Poultry. Freshness You Can Trust.',type:'website'},icons:{icon:'/favicon.svg'}};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'PF Poultry Farm',address:{'@type':'PostalAddress',addressLocality:'Nyanga',addressCountry:'ZW'}})}}/></body></html>}

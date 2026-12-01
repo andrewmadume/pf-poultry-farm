@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Sitemap: https://pf-poultry-farm-nyanga.the-tasseoma-1204.chatgpt.site/sitemap.xml
